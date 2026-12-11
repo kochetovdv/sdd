@@ -31,5 +31,3 @@ Use specifications and code as the source of truth. Support material findings wi
 “Review this pull request against its specification. For each acceptance criterion, show the evidence that it is met and identify what still needs testing.”
 
 SDD is free. [Support](https://github.com/kochetovdv/sdd/issues) · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [MIT license](LICENSE)
-
-Build the bilingual plugin ZIP from a checkout with `python plugin/build.py`.

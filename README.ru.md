@@ -50,5 +50,3 @@
 MIT — см. [LICENSE](LICENSE).
 
 SDD бесплатен. [Поддержка](https://github.com/kochetovdv/sdd/issues) · [Конфиденциальность](PRIVACY.md) · [Условия использования](TERMS.md)
-
-Для сборки ZIP с двуязычной карточкой выполните `python plugin/build.py` из корня репозитория.
