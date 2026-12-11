@@ -1,0 +1,27 @@
+{
+  "interface": {
+    "displayName": "SDD",
+    "developerName": "kochetovdv",
+    "shortDescription": "Spec-driven development",
+    "longDescription": "Turn a feature request into a specification with clear acceptance criteria. Use SDD to plan the work, implement the change, and independently review it against those criteria. You can also start with an existing codebase and audit its API, architecture, performance, security, or data quality.",
+    "category": "Developer Tools",
+    "websiteURL": "https://github.com/kochetovdv/sdd",
+    "supportURL": "https://github.com/kochetovdv/sdd/issues",
+    "privacyPolicyURL": "https://github.com/kochetovdv/sdd/blob/main/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/kochetovdv/sdd/blob/main/TERMS.md",
+    "defaultPrompt": [
+      "Review this pull request against its specification and show the evidence for each acceptance criterion."
+    ]
+  },
+  "name": "sdd",
+  "version": "0.1.1",
+  "description": "Specification-driven development, independent acceptance review, and codebase audits.",
+  "author": {
+    "name": "Dmitry Kochetov",
+    "email": "fortmond15@gmail.com"
+  },
+  "keywords": [],
+  "repository": "https://github.com/kochetovdv/sdd",
+  "license": "MIT",
+  "skills": "./skills"
+}

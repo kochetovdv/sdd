@@ -1,47 +1,35 @@
-# SDD: навыки
+# SDD — Spec-driven development
 
-Набор навыков для поставки изменений и аудита. Без привязки к продукту, компании и стеку.
+English · [Русский](README.ru.md)
 
-## Состав
+Turn a feature request into a specification with clear acceptance criteria. Use SDD to plan the work, implement the change, and independently review it against those criteria. You can also start with an existing codebase and audit its API, architecture, performance, security, or data quality.
 
-- `sdd-orchestrator` — точка входа для поставки: маршрутизирует роли, gates и приёмку.
-- `sdd-requirements-analyst`, `sdd-solution-architect`, `sdd-task-planner` — требования, архитектура, декомпозиция.
-- `contract-first-delivery` — реализация от контракта и теста.
-- `spec-acceptance-reviewer` — независимая приёмка по спецификации и evidence.
-- `sdd-craft`, `sdd-discipline`, `sdd-scale` — правила ремесла, дисциплины и масштаба.
-- `audit/` — шаблоны аудита: API, рефакторинг, архитектура, отклик, нагрузки, безопасность, данные.
+## Getting started
 
-## Как подключить
+Start with the [orchestrator](sdd-orchestrator/SKILL.md) for a feature or the [audit skill](audit/SKILL.md) for an investigation. Each skill lives in its own directory. To install individual skills, copy or link the directories into the skills root recognized by your agent, for example `.agents/skills/` or `~/.cursor/skills/`. Keep the whole audit directory together so links to its checklists resolve. The skill instructions and audit templates are written in Russian.
 
-Навык — это каталог с `SKILL.md`. Скопируйте или свяжите каталоги в тот каталог навыков, который читает ваш рантайм:
+## Skills
 
-- `~/.cursor/skills/` — Cursor;
-- `.agents/skills/` — OpenCode и другие агенты, если используется этот путь.
+| Task | Skill |
+| --- | --- |
+| Route work and review handoffs | [Orchestrator](sdd-orchestrator/SKILL.md) |
+| Define scope, scenarios and acceptance criteria | [Requirements analyst](sdd-requirements-analyst/SKILL.md) |
+| Design boundaries, data flows and contracts | [Solution architect](sdd-solution-architect/SKILL.md) |
+| Break work into tasks and dependencies | [Task planner](sdd-task-planner/SKILL.md) |
+| Test a hypothesis against a baseline | [R&D investigator](sdd-rnd-investigator/SKILL.md) |
+| Implement and test a change against a contract | [Contract-first delivery](contract-first-delivery/SKILL.md) |
+| Review implementation independently | [Acceptance reviewer](spec-acceptance-reviewer/SKILL.md) |
+| Simplify verified code | [Craft](sdd-craft/SKILL.md) |
+| Recheck end-to-end behavior and repository state | [Discipline](sdd-discipline/SKILL.md) |
+| Coordinate work across features and repositories | [Scale](sdd-scale/SKILL.md) |
+| Investigate an existing system | [Audit](audit/SKILL.md) and [shared audit procedure](audit/core.md) |
 
-Структура плоская: `<skills-root>/<name>/SKILL.md`. Для аудита скопируйте каталог `audit` целиком: внутри `SKILL.md` и шаблоны, на которые он ссылается.
+Use specifications and code as the source of truth. Support material findings with evidence. Keep implementation and acceptance review independent. Production audits are read-only. Keep project-specific information and secrets in the project where they belong.
 
-## Точки входа
+## Example request
 
-| Задача | Навык | Первый файл |
-|---|---|---|
-| Поставка изменения | `sdd-orchestrator` | `sdd-orchestrator/SKILL.md` |
-| Аудит | `audit` | `audit/SKILL.md` → `audit/core.md` → шаблон темы |
+“Review this pull request against its specification. For each acceptance criterion, show the evidence that it is met and identify what still needs testing.”
 
-Типичные фразы: «сделай фичу», «проведи аудит API», «почему медленно», «потеря данных», «нагрузка», «as-is to be».
+SDD is free. [Support](https://github.com/kochetovdv/sdd/issues) · [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [MIT license](LICENSE)
 
-## Минимум для агента
-
-1. Прочитай точку входа (`sdd-orchestrator` или `audit/SKILL.md`).
-2. Перейди по ссылкам на роль или шаблон; не пересказывай их по памяти.
-3. Не добавляй сюда проектную специфику, имена компаний, пути и секреты.
-
-## Правила
-
-- Источник истины — спецификация и код, а не чат.
-- Приёмка — отдельная роль, не автор изменения.
-- Аудит не чинит и не выкатывает; прод — только чтение, изменения — по разрешению.
-- Evidence на каждое существенное утверждение.
-
-## Лицензия
-
-MIT — см. [LICENSE](LICENSE).
+Build the bilingual plugin ZIP from a checkout with `python plugin/build.py`.
